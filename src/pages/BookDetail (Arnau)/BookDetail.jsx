@@ -1,4 +1,4 @@
-// Dueño: PERSONA 2 · Ruta: /libros/:bookId
+// Dueño: ARNAU · Ruta: /libros/:bookId
 // Enunciado: detalles de un libro y botón para añadirlo al carrito (es el ÚNICO sitio desde donde se añade).
 // TODO: buscar el libro por id, mostrar sus datos y llamar a addToCart(book) del CartContext.
 import { useParams } from 'react-router'

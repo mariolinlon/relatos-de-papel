@@ -1,5 +1,5 @@
-// ⚠️ COMPARTIDO. Usuarios de prueba (no hay registro: se asume que ya existen).
-// Lo usa PERSONA 1 (login) y PERSONA 3 (perfil: últimos 5 pedidos).
+// Dueño: TODOS, usuarios y pedidos de prueba para el login y el perfil (no hay registro). ⚠️ Compartido.
+// Lo usan el login (AuthProvider) y el perfil (últimos 5 pedidos).
 export const users = [
   {
     id: 1,

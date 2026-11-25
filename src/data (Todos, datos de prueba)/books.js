@@ -1,4 +1,4 @@
-// ⚠️ COMPARTIDO. Datos de prueba del catálogo. Dueño de ampliarlo: PERSONA 2 (con IA, ~500 libros).
+// Dueño: TODOS, catálogo de libros de prueba (hay que ampliarlo a ~500 con IA). ⚠️ Compartido.
 // FORMATO DE UN LIBRO (contrato del grupo; en la A2 el back-end devolverá esto mismo):
 // {
 //   id: 1,                      número único

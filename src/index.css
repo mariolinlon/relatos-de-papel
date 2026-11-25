@@ -1,4 +1,4 @@
-/* ⚠️ COMPARTIDO. Estilos globales y paleta del grupo.
+/* Dueño: TODOS, paleta de colores y estilos generales de toda la app. ⚠️ Compartido.
    Modo claro: «Biblioteca verde». Modo oscuro: «Lector nocturno».
    Por defecto sigue el modo del sistema. Para forzarlo desde la app:
    document.documentElement.dataset.theme = 'dark' (o 'light').

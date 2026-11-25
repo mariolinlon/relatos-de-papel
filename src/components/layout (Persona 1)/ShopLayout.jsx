@@ -1,6 +1,6 @@
-// ⚠️ COMPARTIDO (Persona 2 + Persona 3). Pantallas de tienda: el contenido a la izquierda y el carrito siempre visible.
+// Dueño: TODOS, coloca el carrito siempre visible al lado de la principal y de la ficha de libro. ⚠️ Compartido.
 import { Outlet } from 'react-router'
-import CartPanel from '../cart/CartPanel.jsx'
+import CartPanel from '../cart (Persona 3)/CartPanel.jsx'
 
 const ShopLayout = () => (
   <div className="shop">

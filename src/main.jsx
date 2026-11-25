@@ -1,10 +1,10 @@
-// ⚠️ ARCHIVO COMPARTIDO. Punto de entrada: monta la app dentro del router y de los contextos.
+// Dueño: TODOS, punto de entrada: arranca la app dentro del router y de los contextos. ⚠️ Compartido.
 // No cambiar sin avisar al grupo.
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router'
-import AuthProvider from './context/AuthProvider.jsx'
-import CartProvider from './context/CartProvider.jsx'
+import AuthProvider from './context (Todos, carrito y usuario)/AuthProvider.jsx'
+import CartProvider from './context (Todos, carrito y usuario)/CartProvider.jsx'
 import App from './App.jsx'
 import './index.css'
 

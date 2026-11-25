@@ -1,4 +1,4 @@
-// Dueño: PERSONA 1 · Ruta: * (cualquier dirección que no exista)
+// Dueño: IA (Claude, al final del proyecto) · Ruta: * (cualquier dirección que no exista)
 import { Link } from 'react-router'
 import './NotFound.css'
 

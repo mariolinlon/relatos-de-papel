@@ -1,4 +1,4 @@
-// ⚠️ COMPARTIDO. El "cajón" del usuario. Se lee en cualquier componente con:
+// Dueño: TODOS, «cajón» del usuario que ha iniciado sesión. ⚠️ Compartido. Se lee en cualquier componente con:
 //   const { user, login, logout } = useContext(AuthContext)
 import { createContext } from 'react'
 

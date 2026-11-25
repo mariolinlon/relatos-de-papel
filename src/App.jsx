@@ -1,16 +1,16 @@
-// ⚠️ ARCHIVO COMPARTIDO. Aquí solo está el mapa de rutas de la aplicación.
+// Dueño: TODOS, mapa de rutas: qué pantalla sale en cada dirección. ⚠️ Compartido.
 // Cada pantalla vive en su propia carpeta dentro de src/pages. No cambiar sin avisar al grupo.
 import { Routes, Route } from 'react-router'
-import Layout from './components/layout/Layout.jsx'
-import ShopLayout from './components/layout/ShopLayout.jsx'
-import PrivateRoute from './components/routing/PrivateRoute.jsx'
-import Landing from './pages/Landing/Landing.jsx'
-import Login from './pages/Login/Login.jsx'
-import Home from './pages/Home/Home.jsx'
-import BookDetail from './pages/BookDetail/BookDetail.jsx'
-import Checkout from './pages/Checkout/Checkout.jsx'
-import Profile from './pages/Profile/Profile.jsx'
-import NotFound from './pages/NotFound/NotFound.jsx'
+import Layout from './components/layout (Persona 1)/Layout.jsx'
+import ShopLayout from './components/layout (Persona 1)/ShopLayout.jsx'
+import PrivateRoute from './components/routing (Persona 1)/PrivateRoute.jsx'
+import Landing from './pages/Landing (IA)/Landing.jsx'
+import Login from './pages/Login (Persona 2)/Login.jsx'
+import Home from './pages/Home (Analy)/Home.jsx'
+import BookDetail from './pages/BookDetail (Arnau)/BookDetail.jsx'
+import Checkout from './pages/Checkout (Mario)/Checkout.jsx'
+import Profile from './pages/Profile (Persona 3)/Profile.jsx'
+import NotFound from './pages/NotFound (IA)/NotFound.jsx'
 
 const App = () => (
   <Routes>

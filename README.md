@@ -21,37 +21,43 @@ src/
 ├── main.jsx                 ⚠️ compartido: monta router + contextos
 ├── App.jsx                  ⚠️ compartido: mapa de rutas
 ├── index.css                ⚠️ compartido: paleta y estilos globales
-├── context/                 los "cajones" compartidos
+├── context (Todos, carrito y usuario)/         los "cajones" compartidos
 │   ├── AuthContext.js  + AuthProvider.jsx    (usuario)  → Persona 1
 │   └── CartContext.js  + CartProvider.jsx    (carrito)  → Persona 3
-├── data/
+├── data (Todos, datos de prueba)/
 │   ├── books.js             catálogo de prueba (10 → ~500 con IA)  → Persona 2
 │   └── users.js             usuarios y sus pedidos
-├── hooks/                   custom hooks (al menos uno original)
+├── hooks (Todos, custom hooks)/           custom hooks (al menos uno original)
 ├── components/
-│   ├── layout/              Layout, Header, Footer (Persona 1) · ShopLayout (compartido)
-│   ├── routing/             PrivateRoute (Persona 1)
-│   └── cart/                CartPanel (Persona 3)
+│   ├── layout (Persona 1)/  Layout, Header, Footer (Persona 1) · ShopLayout (compartido)
+│   ├── routing (Persona 1)/ PrivateRoute (Persona 1)
+│   └── cart (Persona 3)/    CartPanel (Persona 3)
 └── pages/                   una carpeta por pantalla, cada una con su .jsx y su .css
-    ├── Landing/   /                 Persona 1
-    ├── Login/     /login            Persona 1
-    ├── Home/      /libros           Persona 2
-    ├── BookDetail/ /libros/:bookId  Persona 2
-    ├── Checkout/  /checkout  🔒     Persona 3
+                             (el nombre de la carpeta lleva entre paréntesis quién la toca)
+    ├── Landing (IA)/       /                IA (Claude)
+    ├── Login (Persona 2)/  /login           Persona 2
+    ├── Home (Analy)/       /libros          Analy
+    ├── BookDetail (Arnau)/ /libros/:bookId  Arnau
+    ├── Checkout (Mario)/   /checkout  🔒    Mario
     ├── Profile/   /perfil    🔒     Persona 3
-    └── NotFound/  *                 Persona 1
+    └── NotFound (IA)/      *                IA (Claude)
 ```
 
-Cada archivo dice arriba quién es su dueño y qué falta (`TODO`). Los cuadros con borde discontinuo (`.todo`) marcan lo pendiente: se borran al terminar cada pantalla.
+Cada carpeta lleva entre paréntesis quién la toca y cada archivo lo dice también en su primera línea y qué falta (`TODO`). Los cuadros con borde discontinuo (`.todo`) marcan lo pendiente: se borran al terminar cada pantalla.
 
-## Reparto (rellenar con nombres)
+## Reparto (5 personas + IA)
 
-| | Pantallas | Además |
+| Quién | Pantalla | Además (por decidir en grupo) |
 |---|---|---|
-| **Persona 1 · Acceso** — _nombre_ | Landing, Login, 404 | AuthProvider (login/logout), PrivateRoute, Header y Footer |
-| **Persona 2 · Catálogo** — _nombre_ | Principal, Ficha de libro | Buscador por título, ~500 libros con IA, tarjeta de libro |
-| **Persona 3 · Compra** — _nombre_ | Checkout, Perfil | CartProvider, CartPanel, pago simulado |
-| **Todos** | | Estilos con IA, custom hook original, vídeo-memoria |
+| **Mario** | Checkout (`/checkout`) | Subir el repo y conectar Vercel ✓ |
+| **Arnau** | Ficha de libro (`/libros/:bookId`) | |
+| **Analy** | Página principal (`/libros`) | |
+| **Persona 2** — _por decidir_ | Login (`/login`) | |
+| **Persona 3** — _por decidir_ | Perfil (`/perfil`) | |
+| **IA (Claude)** | Landing (`/`) y 404, al final | Declararlo en la vídeo-memoria |
+
+Piezas compartidas sin dueño todavía: carrito (`CartProvider` + `CartPanel`), login (`AuthProvider` + `PrivateRoute`),
+cabecera y pie, ~500 libros con IA, custom hook original. **Todos:** estilos con IA y vídeo-memoria.
 
 ## Contratos (no cambiarlos sin avisar al grupo)
 

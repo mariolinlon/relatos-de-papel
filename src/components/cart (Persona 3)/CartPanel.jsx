@@ -2,7 +2,7 @@
 // TODO: listar items del CartContext, botón para quitar cada libro, total y botón "Ir al checkout".
 import { useContext } from 'react'
 import { Link } from 'react-router'
-import { CartContext } from '../../context/CartContext.js'
+import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
 
 const CartPanel = () => {
   const { totalItems } = useContext(CartContext)

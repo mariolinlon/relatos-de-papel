@@ -1,4 +1,4 @@
-// Dueño: PERSONA 1 · Ruta: /login
+// Dueño: PERSONA 2 · Ruta: /login
 // Enunciado: formulario sencillo de inicio de sesión (no hay registro). Si entra bien, redirige a /perfil
 // (o a la página protegida a la que iba, guardada en location.state.from).
 // TODO: formulario con email y contraseña (useState), llamar a login() del AuthContext y redirigir con useNavigate.
