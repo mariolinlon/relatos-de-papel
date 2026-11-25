@@ -1,0 +1,82 @@
+/* ⚠️ COMPARTIDO. Estilos globales y paleta del grupo.
+   Modo claro: «Biblioteca verde». Modo oscuro: «Lector nocturno».
+   Por defecto sigue el modo del sistema. Para forzarlo desde la app:
+   document.documentElement.dataset.theme = 'dark' (o 'light').
+   Cada pantalla tiene además su propio .css en su carpeta. */
+:root {
+  /* Modo claro · Biblioteca verde */
+  --color-fondo: #ffffff;
+  --color-superficie: #f0f4f1;
+  --color-texto: #1b2420;
+  --color-primario: #1e5b45;
+  --color-sobre-primario: #ffffff;   /* texto encima de un botón primario */
+  --color-secundario: #dde9e2;
+  --color-acento: #a8741a;
+  --color-sobre-acento: #ffffff;     /* texto encima de un botón de acento */
+  --color-borde: #cfdcd4;
+  --color-cabecera: #163f31;
+  --color-sobre-cabecera: #ffffff;
+  color-scheme: light;
+}
+
+/* Modo oscuro · Lector nocturno */
+:root[data-theme='dark'] {
+  --color-fondo: #14161c;
+  --color-superficie: #1e2129;
+  --color-texto: #e9e6df;
+  --color-primario: #e0a458;
+  --color-sobre-primario: #111111;
+  --color-secundario: #2a2e38;
+  --color-acento: #7fc4cc;
+  --color-sobre-acento: #111111;
+  --color-borde: #343947;
+  --color-cabecera: #0e1015;
+  --color-sobre-cabecera: #e9e6df;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --color-fondo: #14161c;
+    --color-superficie: #1e2129;
+    --color-texto: #e9e6df;
+    --color-primario: #e0a458;
+    --color-sobre-primario: #111111;
+    --color-secundario: #2a2e38;
+    --color-acento: #7fc4cc;
+    --color-sobre-acento: #111111;
+    --color-borde: #343947;
+    --color-cabecera: #0e1015;
+    --color-sobre-cabecera: #e9e6df;
+    color-scheme: dark;
+  }
+}
+
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--color-texto);
+  background: var(--color-fondo);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+a { color: var(--color-primario); }
+
+.app { min-height: 100vh; display: flex; flex-direction: column; }
+.app-main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 24px 16px; }
+
+.header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 24px; background: var(--color-cabecera); }
+.header a { color: var(--color-sobre-cabecera); text-decoration: none; }
+.header-brand { font-weight: 700; font-size: 1.2rem; }
+.header-nav { display: flex; gap: 18px; }
+
+.footer { padding: 16px 24px; border-top: 1px solid var(--color-borde); font-size: 0.9rem; }
+
+.shop { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+@media (max-width: 800px) { .shop { grid-template-columns: minmax(0, 1fr); } }
+.cart-panel { background: var(--color-superficie); border: 1px solid var(--color-borde); border-radius: 10px; padding: 16px; position: sticky; top: 16px; }
+.cart-panel h2 { margin-top: 0; font-size: 1.1rem; }
+
+.button { display: inline-block; background: var(--color-primario); color: var(--color-sobre-primario); border: 0; border-radius: 8px; padding: 10px 16px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; }
+
+/* Marca de "pendiente" del esqueleto: borrar cuando la pantalla esté hecha */
+.todo { padding: 10px 12px; border: 1px dashed var(--color-acento); border-radius: 8px; color: var(--color-acento); }

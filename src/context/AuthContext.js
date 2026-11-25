@@ -1,0 +1,5 @@
+// ⚠️ COMPARTIDO. El "cajón" del usuario. Se lee en cualquier componente con:
+//   const { user, login, logout } = useContext(AuthContext)
+import { createContext } from 'react'
+
+export const AuthContext = createContext(null)
