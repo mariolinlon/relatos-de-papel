@@ -3,6 +3,8 @@
 SPA en React 19 + React Router 7, creada con Vite. Front-end de la librería online del proyecto transversal.
 Entrega: **18 de diciembre de 2026** (Moodle, un único `.7z`).
 
+**App publicada:** https://relatos-de-papel16.vercel.app/ (se actualiza sola con cada push a `main`)
+
 > Este esqueleto se generó con ayuda de IA (Claude). Hay que mencionarlo en la vídeo-memoria, en el apartado de uso de IA.
 
 ## Arrancar en local
