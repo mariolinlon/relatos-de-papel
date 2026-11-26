@@ -9,7 +9,7 @@ import Login from './pages/Login (Persona 2)/Login.jsx'
 import Home from './pages/Home (Analy)/Home.jsx'
 import BookDetail from './pages/BookDetail (Arnau)/BookDetail.jsx'
 import Checkout from './pages/Checkout (Mario)/Checkout.jsx'
-import Profile from './pages/Profile (Persona 3)/Profile.jsx'
+import Profile from './pages/Profile (Alvaro)/Profile.jsx'
 import NotFound from './pages/NotFound (IA)/NotFound.jsx'
 
 const App = () => (

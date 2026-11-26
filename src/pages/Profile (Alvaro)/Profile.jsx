@@ -1,4 +1,4 @@
-// Dueño: PERSONA 3 · Ruta: /perfil (PROTEGIDA)
+// Dueño: ÁLVARO · Ruta: /perfil (PROTEGIDA)
 // Enunciado: datos del perfil del usuario y lista con sus últimos 5 pedidos (pueden ser los de data/users.js).
 import './Profile.css'
 

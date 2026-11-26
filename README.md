@@ -41,7 +41,7 @@ src/
     ├── Home (Analy)/       /libros          Analy
     ├── BookDetail (Arnau)/ /libros/:bookId  Arnau
     ├── Checkout (Mario)/   /checkout  🔒    Mario
-    ├── Profile/   /perfil    🔒     Persona 3
+    ├── Profile (Alvaro)/   /perfil    🔒    Álvaro
     └── NotFound (IA)/      *                IA (Claude)
 ```
 
@@ -55,7 +55,7 @@ Cada carpeta lleva entre paréntesis quién la toca y cada archivo lo dice tambi
 | **Arnau** | Ficha de libro (`/libros/:bookId`) | |
 | **Analy** | Página principal (`/libros`) | |
 | **Persona 2** — _por decidir_ | Login (`/login`) | |
-| **Persona 3** — _por decidir_ | Perfil (`/perfil`) | |
+| **Álvaro** | Perfil (`/perfil`) | |
 | **IA (Claude)** | Landing (`/`) y 404, al final | Declararlo en la vídeo-memoria |
 
 Piezas compartidas sin dueño todavía: carrito (`CartProvider` + `CartPanel`), login (`AuthProvider` + `PrivateRoute`),
