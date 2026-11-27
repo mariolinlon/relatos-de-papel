@@ -37,7 +37,7 @@ src/
 └── pages/                   una carpeta por pantalla, cada una con su .jsx y su .css
                              (el nombre de la carpeta lleva entre paréntesis quién la toca)
     ├── Landing (IA)/       /                IA (Claude)
-    ├── Login (Persona 2)/  /login           Persona 2
+    ├── Login (Gabriel)/    /login           Gabriel
     ├── Home (Analy)/       /libros          Analy
     ├── BookDetail (Arnau)/ /libros/:bookId  Arnau
     ├── Checkout (Mario)/   /checkout  🔒    Mario
@@ -54,7 +54,7 @@ Cada carpeta lleva entre paréntesis quién la toca y cada archivo lo dice tambi
 | **Mario** | Checkout (`/checkout`) | Subir el repo y conectar Vercel ✓ |
 | **Arnau** | Ficha de libro (`/libros/:bookId`) | |
 | **Analy** | Página principal (`/libros`) | |
-| **Persona 2** — _por decidir_ | Login (`/login`) | |
+| **Gabriel** | Login (`/login`) | |
 | **Álvaro** | Perfil (`/perfil`) | |
 | **IA (Claude)** | Landing (`/`) y 404, al final | Declararlo en la vídeo-memoria |
 
