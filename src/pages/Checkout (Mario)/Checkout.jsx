@@ -1,14 +1,20 @@
 // Dueño: MARIO · Ruta: /checkout (PROTEGIDA)
-// Enunciado: resumen de los libros que se van a comprar y botón de pagar. Pago simulado, EN ESTE ORDEN:
-//   1) aviso de pedido realizado (alert, toast o modal: el profe acepta cualquiera)
-//   2) vaciar el carrito (clearCart)
-//   3) redirigir a /libros (useNavigate)
+import { books } from '../../data (Todos, datos de prueba)/books.js'
+import OrderSummary from './OrderSummary.jsx'
 import './Checkout.css'
+
+// TEMPORAL: hasta que el carrito real esté hecho
+const itemsDePrueba = [
+  { book: books[0], quantity: 1 },
+  { book: books[2], quantity: 2 },
+  { book: books[6], quantity: 1 },
+]
 
 const Checkout = () => (
   <section className="page checkout">
     <h1>Resumen del pedido</h1>
-    <p className="todo">Pendiente: resumen del carrito y botón «Pagar».</p>
+    <OrderSummary items={itemsDePrueba} />
+    <p className="todo">Pendiente: botón «Pagar».</p>
   </section>
 )
 

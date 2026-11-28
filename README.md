@@ -30,6 +30,7 @@ src/
 │   ├── books.js             catálogo de prueba (10 → ~500 con IA)  → Persona 2
 │   └── users.js             usuarios y sus pedidos
 ├── hooks (Todos, custom hooks)/           custom hooks (al menos uno original)
+├── utils (Todos, funciones comunes)/  funciones de ayuda: formatPrice (precio en €)…
 ├── components/
 │   ├── layout (Persona 1)/  Layout, Header, Footer (Persona 1) · ShopLayout (compartido)
 │   ├── routing (Persona 1)/ PrivateRoute (Persona 1)

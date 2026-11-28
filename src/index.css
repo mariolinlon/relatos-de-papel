@@ -67,7 +67,9 @@ a { color: var(--color-primario); }
 .header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; padding: 14px 24px; background: var(--color-cabecera); }
 .header a { color: var(--color-sobre-cabecera); text-decoration: none; }
 .header-brand { font-weight: 700; font-size: 1.2rem; }
-.header-nav { display: flex; gap: 18px; }
+.header-nav { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; }
+.theme-toggle { background: transparent; color: var(--color-sobre-cabecera); border: 1px solid currentColor; border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+.theme-toggle:hover { background: color-mix(in srgb, var(--color-sobre-cabecera) 15%, transparent); }
 
 .footer { padding: 16px 24px; border-top: 1px solid var(--color-borde); font-size: 0.9rem; }
 
