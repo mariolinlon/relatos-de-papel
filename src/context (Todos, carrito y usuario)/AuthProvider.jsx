@@ -2,22 +2,46 @@
 //   user   → null si no hay sesión; si la hay, el usuario de data/users.js (sin la contraseña)
 //   login(email, password) → true si entra bien, false si no
 //   logout() → cierra la sesión
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { users } from '../data (Todos, datos de prueba)/users.js'
 import { AuthContext } from './AuthContext.js'
 
-const AuthProvider = ({ children }) => {
-  const [user, setUser] = useState(null)
+const CLAVE_SESION = 'user'
 
-  // TODO Persona 1: buscar el usuario en data/users.js y, si email y contraseña coinciden,
-  // guardarlo con setUser y devolver true. Si no, devolver false.
-  // Idea de la Clase 4: guardar también en sessionStorage para no perder la sesión al recargar.
+// La sesión se guarda en sessionStorage: aguanta una recarga y se borra al cerrar la pestaña.
+const leerSesion = () => {
+  try {
+    return JSON.parse(sessionStorage.getItem(CLAVE_SESION))
+  } catch {
+    return null
+  }
+}
+
+const AuthProvider = ({ children }) => {
+  const [user, setUser] = useState(leerSesion)
+
+  useEffect(() => {
+    if (user) {
+      sessionStorage.setItem(CLAVE_SESION, JSON.stringify(user))
+    } else {
+      sessionStorage.removeItem(CLAVE_SESION)
+    }
+  }, [user])
+
   const login = (email, password) => {
-    console.log('login() pendiente de implementar', email, password, setUser)
-    return false
+    const emailLimpio = email.trim().toLowerCase()
+    const encontrado = users.find(
+      (u) => u.email === emailLimpio && u.password === password,
+    )
+    if (!encontrado) return false
+
+    const usuario = { ...encontrado }
+    delete usuario.password // la contraseña no sale de aquí
+    setUser(usuario)
+    return true
   }
 
-  // TODO Persona 1: vaciar el usuario (setUser(null)).
-  const logout = () => {}
+  const logout = () => setUser(null)
 
   return (
     <AuthContext.Provider value={{ user, login, logout }}>
