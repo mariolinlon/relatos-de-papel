@@ -1,10 +1,18 @@
 // Dueño: PERSONA 1. Guardián de las rutas protegidas (/checkout y /perfil).
-// TODO: leer el usuario del AuthContext. Si no hay usuario, devolver
-//   <Navigate to="/login" replace state={{ from: location.pathname }} />
-// para que, tras iniciar sesión, vuelva a donde iba (Clase 4, 1h02m05s y 1h09m07s).
-// DE MOMENTO deja pasar a todo el mundo, para que se pueda trabajar en checkout y perfil.
-import { Outlet } from 'react-router'
+// Sin sesión manda a /login y apunta en location.state.from a dónde se iba, para volver después.
+import { useContext } from 'react'
+import { Navigate, Outlet, useLocation } from 'react-router'
+import { AuthContext } from '../../context (Todos, carrito y usuario)/AuthContext.js'
 
-const PrivateRoute = () => <Outlet />
+const PrivateRoute = () => {
+  const { user } = useContext(AuthContext)
+  const location = useLocation()
+
+  if (!user) {
+    return <Navigate to="/login" replace state={{ from: location.pathname }} />
+  }
+
+  return <Outlet />
+}
 
 export default PrivateRoute
