@@ -14,12 +14,16 @@ const itemsDePrueba = [
 
 const Checkout = () => {
   const [items, setItems] = useState(itemsDePrueba)
+  const [pagando, setPagando] = useState(false)
   const navigate = useNavigate()
 
   const pagar = () => {
-    window.alert('¡Pedido realizado! Gracias por tu compra.')
-    setItems([])
-    navigate('/libros')
+    setPagando(true)
+    setTimeout(() => {
+      window.alert('¡Pedido realizado! Gracias por tu compra.')
+      setItems([])
+      navigate('/libros')
+    }, 1500)
   }
 
   if (items.length === 0) {
@@ -36,7 +40,14 @@ const Checkout = () => {
     <section className="page checkout">
       <h1>Resumen del pedido</h1>
       <OrderSummary items={items} />
-      <button type="button" className="button" onClick={pagar}>Pagar</button>
+      <button
+        type="button"
+        className={pagando ? 'button cargando' : 'button'}
+        onClick={pagar}
+        disabled={pagando}
+      >
+        {pagando ? '⏳ Pagando…' : 'Pagar'}
+      </button>
     </section>
   )
 }

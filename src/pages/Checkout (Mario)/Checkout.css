@@ -1,1 +1,2 @@
 /* Estilos solo de la pantalla Checkout (dueño: Mario). Usa las variables de src/index.css, p. ej. var(--color-primario). */
+.button.cargando { opacity: 0.6; cursor: wait; }
