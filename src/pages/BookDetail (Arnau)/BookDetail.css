@@ -1,1 +1,98 @@
-/* Estilos solo de la pantalla BookDetail (dueño: Arnau). Usa las variables de src/index.css, p. ej. var(--color-primario). */
+/* Estilos de la ficha de libro - Arnau */
+
+.book-detail {
+  padding: 24px;
+  border: 1px solid var(--color-borde);
+  border-radius: 12px;
+}
+
+/* Información principal del libro */
+
+.book-detail-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.book-detail-cover {
+  width: 200px;
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.book-detail-info {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.book-detail-category {
+  display: inline-block;
+  padding: 6px 12px;
+  background-color: var(--color-secundario);
+  color: var(--color-primario);
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.book-detail-info h1 {
+  margin: 16px 0 8px;
+  font-size: 2rem;
+}
+
+.book-detail-author {
+  margin: 0;
+  font-size: 1.1rem;
+}
+
+.book-detail-price {
+  margin: 24px 0 16px;
+  color: var(--color-primario);
+  font-size: 1.6rem;
+  font-weight: bold;
+}
+
+/* Sinopsis y detalles del libro */
+
+.book-detail-synopsis,
+.book-detail-specs {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-borde);
+}
+
+.book-detail h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.book-detail-synopsis p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.book-detail-specs p {
+  margin: 8px 0;
+}
+
+/* Adaptación a dispositivos móviles */
+
+@media (max-width: 600px) {
+  .book-detail {
+    padding: 16px;
+  }
+
+  .book-detail-header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .book-detail-cover {
+    align-self: center;
+  }
+
+  .book-detail-info h1 {
+    font-size: 1.6rem;
+  }
+}
