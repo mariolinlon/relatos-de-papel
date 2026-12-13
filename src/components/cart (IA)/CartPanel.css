@@ -1,0 +1,24 @@
+/* Estilos del panel del carrito (dueño: IA). Usa las variables de src/index.css. */
+.cart-vacio { margin: 0; font-size: 0.95rem; opacity: 0.8; }
+
+.cart-lista { list-style: none; margin: 0 0 12px; padding: 0; max-height: 50vh; overflow-y: auto; }
+.cart-linea { display: flex; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--color-borde); }
+.cart-portada { width: 44px; height: 66px; flex-shrink: 0; border-radius: 4px; object-fit: cover; }
+.cart-info { display: flex; flex-direction: column; gap: 4px; min-width: 0; flex: 1; }
+.cart-titulo { font-weight: 600; font-size: 0.92rem; text-decoration: none; overflow-wrap: anywhere; }
+.cart-titulo:hover { text-decoration: underline; }
+.cart-precio { font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+
+.cart-controles { display: flex; align-items: center; gap: 6px; }
+.cart-controles button {
+  min-width: 28px; height: 28px; padding: 0 6px;
+  border: 1px solid var(--color-borde); border-radius: 6px;
+  background: var(--color-fondo); color: var(--color-texto);
+  font: inherit; cursor: pointer;
+}
+.cart-controles button:hover { border-color: var(--color-primario); }
+.cart-controles span { min-width: 18px; text-align: center; font-variant-numeric: tabular-nums; }
+.cart-controles .cart-quitar { margin-left: auto; }
+
+.cart-total { display: flex; justify-content: space-between; margin: 0 0 12px; font-size: 1.05rem; }
+.cart-checkout { display: block; text-align: center; }
