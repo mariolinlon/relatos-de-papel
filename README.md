@@ -19,22 +19,24 @@ Usuario de prueba: `ana@relatos.es` / `1234` (en `src/data/users.js`).
 ## Estructura
 
 ```
+scripts/
+└── generar-libros.mjs       genera los 500 libros (node scripts/generar-libros.mjs)
 src/
 ├── main.jsx                 ⚠️ compartido: monta router + contextos
 ├── App.jsx                  ⚠️ compartido: mapa de rutas
 ├── index.css                ⚠️ compartido: paleta y estilos globales
 ├── context (Todos, carrito y usuario)/         los "cajones" compartidos
 │   ├── AuthContext.js  + AuthProvider.jsx    (usuario)  → Persona 1
-│   └── CartContext.js  + CartProvider.jsx    (carrito)  → Persona 3
+│   └── CartContext.js  + CartProvider.jsx    (carrito)  → IA (Claude)
 ├── data (Todos, datos de prueba)/
-│   ├── books.js             catálogo de prueba (10 → ~500 con IA)  → Persona 2
+│   ├── books.js             500 libros GENERADOS con IA (scripts/generar-libros.mjs) → no editar a mano
 │   └── users.js             usuarios y sus pedidos
 ├── hooks (Todos, custom hooks)/           custom hooks (al menos uno original)
-├── utils (Todos, funciones comunes)/  funciones de ayuda: formatPrice (precio en €)…
+├── utils (Todos, funciones comunes)/  formatPrice (precio en €) · generarPortada (portada SVG de cada libro)
 ├── components/
 │   ├── layout (Persona 1)/  Layout, Header, Footer (Persona 1) · ShopLayout (compartido)
 │   ├── routing (Persona 1)/ PrivateRoute (Persona 1)
-│   └── cart (Persona 3)/    CartPanel (Persona 3)
+│   └── cart (IA)/           CartPanel (IA)
 └── pages/                   una carpeta por pantalla, cada una con su .jsx y su .css
                              (el nombre de la carpeta lleva entre paréntesis quién la toca)
     ├── Landing (IA)/       /                IA (Claude)
@@ -57,7 +59,7 @@ Cada carpeta lleva entre paréntesis quién la toca y cada archivo lo dice tambi
 | **Analy** | Página principal (`/libros`) | |
 | **Gabriel** | Login (`/login`) | |
 | **Álvaro** | Perfil (`/perfil`) | |
-| **IA (Claude)** | Landing (`/`) y 404, al final | Declararlo en la vídeo-memoria |
+| **IA (Claude)** | Landing (`/`) y 404 | Carrito, 500 libros y portadas procedurales · declararlo en la vídeo-memoria |
 
 Piezas compartidas sin dueño todavía: carrito (`CartProvider` + `CartPanel`), login (`AuthProvider` + `PrivateRoute`),
 cabecera y pie, ~500 libros con IA, custom hook original. **Todos:** estilos con IA y vídeo-memoria.
@@ -94,3 +96,8 @@ Mientras una función no esté hecha, ya existe con ese nombre y no hace nada, a
 - [ ] Desplegado en Vercel (`vercel.json` ya incluido para que las rutas funcionen al recargar)
 - [ ] Vídeo-memoria ≤ 20 min, hablan todos
 - [ ] `.7z` con: vídeo (o enlace público en el .txt), `.txt` con la URL de Vercel y el proyecto **sin node_modules**
+
+## Uso de IA: catálogo y portadas
+
+- **500 libros** (`books.js`) generados por `scripts/generar-libros.mjs` (escrito con Claude). Usa una semilla fija, así que siempre salen los mismos: 103 autores con 2–12 libros cada uno, 12 categorías, títulos y sinopsis coherentes con su categoría, ISBN únicos y válidos. Los 10 libros originales (ids 1–10) se mantienen para no romper los pedidos de prueba.
+- **Portadas procedurales** (`generarPortada.js`): cada portada es un SVG generado a partir del libro. El **autor** es la semilla del estilo de colección (dirección de las formas, forma favorita, posición del título); el **título** decide qué formas aparecen, cuántas y dónde; la **categoría** da la paleta de colores.
