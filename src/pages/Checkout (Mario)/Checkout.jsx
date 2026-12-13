@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { books } from '../../data (Todos, datos de prueba)/books.js'
 import OrderSummary from './OrderSummary.jsx'
+import OrderSuccessModal from './OrderSuccessModal.jsx'
 import './Checkout.css'
 
 // TEMPORAL: hasta que el carrito real esté hecho
@@ -15,15 +16,20 @@ const itemsDePrueba = [
 const Checkout = () => {
   const [items, setItems] = useState(itemsDePrueba)
   const [pagando, setPagando] = useState(false)
+  const [pedidoHecho, setPedidoHecho] = useState(false)
   const navigate = useNavigate()
 
   const pagar = () => {
     setPagando(true)
     setTimeout(() => {
-      window.alert('¡Pedido realizado! Gracias por tu compra.')
-      setItems([])
-      navigate('/libros')
+      setPagando(false)
+      setPedidoHecho(true)
     }, 1500)
+  }
+
+  const terminar = () => {
+    setItems([])
+    navigate('/libros')
   }
 
   if (items.length === 0) {
@@ -44,10 +50,11 @@ const Checkout = () => {
         type="button"
         className={pagando ? 'button cargando' : 'button'}
         onClick={pagar}
-        disabled={pagando}
+        disabled={pagando || pedidoHecho}
       >
         {pagando ? '⏳ Pagando…' : 'Pagar'}
       </button>
+      {pedidoHecho && <OrderSuccessModal onClose={terminar} />}
     </section>
   )
 }
