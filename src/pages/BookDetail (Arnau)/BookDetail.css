@@ -6,6 +6,20 @@
   border-radius: 12px;
 }
 
+/* Volver al catálogo */
+
+.book-detail-back {
+  display: inline-block;
+  margin-bottom: 24px;
+  color: var(--color-primario);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.book-detail-back:hover {
+  text-decoration: underline;
+}
+
 /* Información principal del libro */
 
 .book-detail-header {

@@ -1,6 +1,6 @@
 // Dueño: ARNAU · Ruta: /libros/:bookId
 import { useContext } from 'react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { books } from '../../data (Todos, datos de prueba)/books.js'
 import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
 import { formatPrice } from '../../utils (Todos, funciones comunes)/formatPrice.js'
@@ -15,6 +15,9 @@ const BookDetail = () => {
   if (!book) {
     return (
       <section className="page book-detail">
+        <Link to="/libros" className="book-detail-back">
+          ← Volver al catálogo
+        </Link>
         <h1>Libro no encontrado</h1>
       </section>
     )
@@ -22,6 +25,10 @@ const BookDetail = () => {
 
   return (
     <section className="page book-detail">
+      <Link to="/libros" className="book-detail-back">
+        ← Volver al catálogo
+      </Link>
+
       <div className="book-detail-header">
         {book.cover && (
           <img
