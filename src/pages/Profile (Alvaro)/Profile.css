@@ -1,1 +1,53 @@
-/* Estilos solo de la pantalla Profile (dueño: Álvaro). Usa las variables de src/index.css, p. ej. var(--color-primario). */
+.profile { overflow-wrap: anywhere; }
+.profile h1 { margin: 0 0 24px; font-size: 1.6rem; }
+.profile h2 { margin: 0 0 16px; font-size: 1.1rem; }
+
+.profile__grid {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.profile__card {
+  padding: 24px;
+  background: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-top: 4px solid var(--color-primario);
+  border-radius: 12px;
+}
+
+.profile__card dt { font-size: 0.95rem; font-weight: 600; }
+.profile__card dd { margin: 4px 0 16px; }
+.profile__card dl { margin: 0 0 24px; }
+
+.profile__orders {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+}
+
+.profile__order {
+  display: grid;
+  grid-template-columns: 180px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px;
+}
+
+.profile__order + .profile__order { border-top: 1px solid var(--color-borde); }
+.profile__order time { display: block; margin-top: 4px; font-size: 0.9rem; }
+.profile__total { color: var(--color-primario); font-variant-numeric: tabular-nums; }
+
+@media (max-width: 800px) {
+  .profile__grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .profile__card { padding: 16px; }
+  .profile__order { grid-template-columns: 1fr auto; gap: 8px; align-items: start; }
+  .profile__order span { grid-column: 1 / -1; }
+  .profile__total { grid-area: 1 / 2; }
+}

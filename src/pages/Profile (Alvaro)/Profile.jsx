@@ -1,12 +1,30 @@
-// Dueño: ÁLVARO · Ruta: /perfil (PROTEGIDA)
-// Enunciado: datos del perfil del usuario y lista con sus últimos 5 pedidos (pueden ser los de data/users.js).
+import { useContext } from 'react'
+import { Link } from 'react-router'
+import { AuthContext } from '../../context (Todos, carrito y usuario)/AuthContext.js'
+import RecentOrders from './RecentOrders.jsx'
 import './Profile.css'
 
-const Profile = () => (
-  <section className="page profile">
-    <h1>Mi perfil</h1>
-    <p className="todo">Pendiente: datos del usuario y últimos 5 pedidos.</p>
-  </section>
-)
+const Profile = () => {
+  const { user } = useContext(AuthContext)
+
+  return (
+    <section className="page profile">
+      <h1>Mi perfil</h1>
+      <div className="profile__grid">
+        <section className="profile__card">
+          <h2>Datos personales</h2>
+          <dl>
+            <dt>Nombre</dt>
+            <dd>{user.name}</dd>
+            <dt>Correo electrónico</dt>
+            <dd>{user.email}</dd>
+          </dl>
+          <Link className="button" to="/libros">Explorar libros</Link>
+        </section>
+        <RecentOrders orders={user.orders} />
+      </div>
+    </section>
+  )
+}
 
 export default Profile
