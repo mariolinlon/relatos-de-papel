@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router'
 import { books } from '../../data (Todos, datos de prueba)/books.js'
+import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.js'
 import OrderSummary from './OrderSummary.jsx'
 import OrderSuccessModal from './OrderSuccessModal.jsx'
 import ShippingForm from './ShippingForm.jsx'
@@ -14,19 +15,15 @@ const itemsDePrueba = [
   { book: books[6], quantity: 1 },
 ]
 
+const envioValido = (datos) =>
+  Object.values(datos).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(datos.zip)
+
 const Checkout = () => {
   const [items, setItems] = useState(itemsDePrueba)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
-  const [envio, setEnvio] = useState({ name: '', address: '', city: '', zip: '' })
+  const envio = useFormulario({ name: '', address: '', city: '', zip: '' }, envioValido)
   const navigate = useNavigate()
-
-  const cambiarEnvio = (evento) => {
-    setEnvio({ ...envio, [evento.target.name]: evento.target.value })
-  }
-
-  const envioCompleto =
-    Object.values(envio).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(envio.zip)
 
   const pagar = (evento) => {
     evento.preventDefault()
@@ -57,12 +54,12 @@ const Checkout = () => {
       <h1>Resumen del pedido</h1>
       <OrderSummary items={items} />
       <form onSubmit={pagar}>
-        <ShippingForm datos={envio} onChange={cambiarEnvio} />
-        {!envioCompleto && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
+        <ShippingForm datos={envio.valores} onChange={envio.cambiar} />
+        {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
         <button
           type="submit"
           className={pagando ? 'button cargando' : 'button'}
-          disabled={!envioCompleto || pagando || pedidoHecho}
+          disabled={!envio.completo || pagando || pedidoHecho}
         >
           {pagando ? '⏳ Pagando…' : 'Pagar'}
         </button>
