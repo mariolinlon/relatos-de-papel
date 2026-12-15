@@ -1,44 +1,54 @@
 // Dueño: MARIO · Ruta: /checkout (PROTEGIDA)
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { books } from '../../data (Todos, datos de prueba)/books.js'
+import { AuthContext } from '../../context (Todos, carrito y usuario)/AuthContext.js'
+import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
+import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.js'
 import OrderSummary from './OrderSummary.jsx'
 import OrderSuccessModal from './OrderSuccessModal.jsx'
 import ShippingForm from './ShippingForm.jsx'
+import CardForm from './CardForm.jsx'
 import './Checkout.css'
 
-// TEMPORAL: hasta que el carrito real esté hecho
-const itemsDePrueba = [
-  { book: books[0], quantity: 1 },
-  { book: books[2], quantity: 2 },
-  { book: books[6], quantity: 1 },
-]
+const envioValido = (datos) =>
+  Object.values(datos).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(datos.zip)
+
+const tarjetaValida = (datos) =>
+  datos.number.replace(/\s/g, '').length === 16 &&
+  /^(0[1-9]|1[0-2])\/\d{2}$/.test(datos.expiry) &&
+  /^\d{3}$/.test(datos.cvc) &&
+  datos.holder.trim() !== ''
 
 const Checkout = () => {
-  const [items, setItems] = useState(itemsDePrueba)
+  const { items, clearCart } = useContext(CartContext)
+  const { user, addOrder } = useContext(AuthContext)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
-  const [envio, setEnvio] = useState({ name: '', address: '', city: '', zip: '' })
+  const envio = useFormulario(
+    { name: user.name, address: user.address ?? '', city: user.city ?? '', zip: user.zip ?? '' },
+    envioValido,
+  )
+  const tarjeta = useFormulario({ number: '', expiry: '', cvc: '', holder: '' }, tarjetaValida)
   const navigate = useNavigate()
-
-  const cambiarEnvio = (evento) => {
-    setEnvio({ ...envio, [evento.target.name]: evento.target.value })
-  }
-
-  const envioCompleto =
-    Object.values(envio).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(envio.zip)
 
   const pagar = (evento) => {
     evento.preventDefault()
     setPagando(true)
     setTimeout(() => {
+      const total = items.reduce((suma, item) => suma + item.book.price * item.quantity, 0)
+      addOrder({
+        id: Math.max(0, ...(user.orders ?? []).map((o) => o.id)) + 1,
+        date: new Date().toLocaleDateString('sv-SE'),
+        bookIds: items.map((item) => item.book.id),
+        total: Math.round(total * 100) / 100,
+      })
       setPagando(false)
       setPedidoHecho(true)
     }, 1500)
   }
 
   const terminar = () => {
-    setItems([])
+    clearCart()
     navigate('/libros')
   }
 
@@ -54,19 +64,26 @@ const Checkout = () => {
 
   return (
     <section className="page checkout">
-      <h1>Resumen del pedido</h1>
-      <OrderSummary items={items} />
-      <form onSubmit={pagar}>
-        <ShippingForm datos={envio} onChange={cambiarEnvio} />
-        {!envioCompleto && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
-        <button
-          type="submit"
-          className={pagando ? 'button cargando' : 'button'}
-          disabled={!envioCompleto || pagando || pedidoHecho}
-        >
-          {pagando ? '⏳ Pagando…' : 'Pagar'}
-        </button>
-      </form>
+      <h1>Finalizar compra</h1>
+      <div className="checkout-grid">
+        <form className="checkout-form" onSubmit={pagar}>
+          <ShippingForm datos={envio.valores} onChange={envio.cambiar} />
+          <CardForm datos={tarjeta.valores} onChange={tarjeta.cambiar} />
+          {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío.</p>}
+          {!tarjeta.completo && <p className="aviso">ⓘ Completa los datos de la tarjeta.</p>}
+          <button
+            type="submit"
+            className={pagando ? 'button checkout-pagar cargando' : 'button checkout-pagar'}
+            disabled={!envio.completo || !tarjeta.completo || pagando || pedidoHecho}
+          >
+            {pagando ? '⏳ Pagando…' : 'Pagar'}
+          </button>
+        </form>
+        <aside className="checkout-resumen">
+          <h2>Tu pedido</h2>
+          <OrderSummary items={items} />
+        </aside>
+      </div>
       {pedidoHecho && <OrderSuccessModal onClose={terminar} />}
     </section>
   )

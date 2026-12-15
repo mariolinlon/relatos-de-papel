@@ -8,14 +8,20 @@ const OrderSummary = ({ items }) => {
     <div className="order-summary">
       <ul>
         {items.map((item) => (
-          <li key={item.book.id}>
-            <span>{item.book.title}</span>
-            <span>{item.quantity} × {formatPrice(item.book.price)}</span>
-            <span>{formatPrice(item.book.price * item.quantity)}</span>
+          <li key={item.book.id} className="resumen-linea">
+            <img className="resumen-portada" src={item.book.cover} alt="" />
+            <div className="resumen-info">
+              <span className="resumen-titulo">{item.book.title}</span>
+              <span>{item.quantity} × {formatPrice(item.book.price)}</span>
+            </div>
+            <span className="resumen-subtotal">{formatPrice(item.book.price * item.quantity)}</span>
           </li>
         ))}
       </ul>
-      <p className="order-total">Total: {formatPrice(total)}</p>
+      <p className="order-total">
+        <span>Total</span>
+        <strong>{formatPrice(total)}</strong>
+      </p>
     </div>
   )
 }

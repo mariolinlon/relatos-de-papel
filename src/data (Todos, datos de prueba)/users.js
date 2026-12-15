@@ -6,6 +6,9 @@ export const users = [
     name: 'Ana Martín',
     email: 'ana@relatos.es',
     password: '1234',
+    address: 'Calle Ancha 12, 2.º B',
+    city: 'León',
+    zip: '24003',
     orders: [
       { id: 1043, date: '2026-11-20', bookIds: [1, 3], total: 39.9 },
       { id: 1038, date: '2026-11-02', bookIds: [7], total: 12.95 },
