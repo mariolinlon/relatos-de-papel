@@ -54,8 +54,8 @@
 .landing-titulo { font-weight: 600; line-height: 1.25; }
 .landing-autor, .landing-precio { font-size: 0.9rem; }
 
-.landing-generos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-.landing-generos li { padding: 6px 12px; border-radius: 99px; background: var(--color-secundario); font-size: 0.95rem; }
+.landing-generos { display: flex; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; font-size: 1.05rem; line-height: 1.8; }
+.landing-generos li:not(:last-child)::after { content: '·'; margin: 0 10px; opacity: 0.6; }
 
 @media (max-width: 700px) {
   .landing-hero { grid-template-columns: minmax(0, 1fr); padding: 28px 20px; }
