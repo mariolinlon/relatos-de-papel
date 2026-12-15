@@ -9,29 +9,29 @@ import SearchBar from '../../components/books (Analy)/SearchBar.jsx'
 import './Home.css'
 
 const Home = () => {
-    const [catalog, setCatalog] = useState( [] )
-    const [loading, setLoading] = useState( true )
+  const [catalog, setCatalog] = useState([])
+  const [loading, setLoading] = useState(true)
 
-    useEffect(() => {
-        const timer = setTimeout(() => {
-            setCatalog(books)
-            setLoading(false)
-        }, 600)
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setCatalog(books)
+      setLoading(false)
+    }, 600)
 
-        return () => clearTimeout(timer)
-    }, [])
+    return () => clearTimeout(timer)
+  }, [])
 
-    const { query, setQuery, results } = useBookSearch(catalog)
+  const { query, setQuery, results } = useBookSearch(catalog)
 
-    return (
-        <section className="page home">
-            <h1>Libros</h1>
-            <SearchBar value={query} onChange={setQuery} />
-            {loading
-                ? <p role="status">Cargando libros...</p>
-                : <BookGrid books={results} />}
-        </section>
-    )
+  return (
+    <section className="page home">
+      <h1>Libros</h1>
+      <SearchBar value={query} onChange={setQuery} />
+      {loading
+        ? <p role="status">Cargando libros...</p>
+        : <BookGrid books={results} />}
+    </section>
+  )
 }
 
 export default Home

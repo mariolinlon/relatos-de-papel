@@ -5,18 +5,17 @@ import BookCard from './BookCard.jsx'
 import './BookGrid.css'
 
 const BookGrid = ({ books }) => {
-    if (books.length === 0) {
-        return <p className="book-grid__vacio">No se ha encontrado ningún libro.</p>
-    }
+  if (books.length === 0) {
+    return <p className="book-grid__vacio">No se ha encontrado ningún libro.</p>
+  }
 
-    return (
-        <div className="book-grid">
-            {books.map((book) => (
-                <BookCard key={book.id} book={book} />
-            ))}
-        </div>
-    )
+  return (
+    <div className="book-grid">
+      {books.map((book) => (
+        <BookCard key={book.id} book={book} />
+      ))}
+    </div>
+  )
 }
 
 export default BookGrid
-
