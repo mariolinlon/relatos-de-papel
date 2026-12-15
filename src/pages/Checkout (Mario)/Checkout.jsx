@@ -51,19 +51,24 @@ const Checkout = () => {
 
   return (
     <section className="page checkout">
-      <h1>Resumen del pedido</h1>
-      <OrderSummary items={items} />
-      <form onSubmit={pagar}>
-        <ShippingForm datos={envio.valores} onChange={envio.cambiar} />
-        {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
-        <button
-          type="submit"
-          className={pagando ? 'button cargando' : 'button'}
-          disabled={!envio.completo || pagando || pedidoHecho}
-        >
-          {pagando ? '⏳ Pagando…' : 'Pagar'}
-        </button>
-      </form>
+      <h1>Finalizar compra</h1>
+      <div className="checkout-grid">
+        <form className="checkout-form" onSubmit={pagar}>
+          <ShippingForm datos={envio.valores} onChange={envio.cambiar} />
+          {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
+          <button
+            type="submit"
+            className={pagando ? 'button checkout-pagar cargando' : 'button checkout-pagar'}
+            disabled={!envio.completo || pagando || pedidoHecho}
+          >
+            {pagando ? '⏳ Pagando…' : 'Pagar'}
+          </button>
+        </form>
+        <aside className="checkout-resumen">
+          <h2>Tu pedido</h2>
+          <OrderSummary items={items} />
+        </aside>
+      </div>
       {pedidoHecho && <OrderSuccessModal onClose={terminar} />}
     </section>
   )
