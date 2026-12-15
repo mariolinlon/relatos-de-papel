@@ -1,20 +1,13 @@
 // Dueño: MARIO · Ruta: /checkout (PROTEGIDA)
-import { useState } from 'react'
+import { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import { books } from '../../data (Todos, datos de prueba)/books.js'
+import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
 import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.js'
 import OrderSummary from './OrderSummary.jsx'
 import OrderSuccessModal from './OrderSuccessModal.jsx'
 import ShippingForm from './ShippingForm.jsx'
 import CardForm from './CardForm.jsx'
 import './Checkout.css'
-
-// TEMPORAL: hasta que el carrito real esté hecho
-const itemsDePrueba = [
-  { book: books[0], quantity: 1 },
-  { book: books[2], quantity: 2 },
-  { book: books[6], quantity: 1 },
-]
 
 const envioValido = (datos) =>
   Object.values(datos).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(datos.zip)
@@ -26,7 +19,7 @@ const tarjetaValida = (datos) =>
   datos.holder.trim() !== ''
 
 const Checkout = () => {
-  const [items, setItems] = useState(itemsDePrueba)
+  const { items, clearCart } = useContext(CartContext)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
   const envio = useFormulario({ name: '', address: '', city: '', zip: '' }, envioValido)
@@ -43,7 +36,7 @@ const Checkout = () => {
   }
 
   const terminar = () => {
-    setItems([])
+    clearCart()
     navigate('/libros')
   }
 
