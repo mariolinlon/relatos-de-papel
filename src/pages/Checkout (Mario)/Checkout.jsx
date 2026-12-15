@@ -1,6 +1,7 @@
 // Dueño: MARIO · Ruta: /checkout (PROTEGIDA)
 import { useContext, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
+import { AuthContext } from '../../context (Todos, carrito y usuario)/AuthContext.js'
 import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
 import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.js'
 import OrderSummary from './OrderSummary.jsx'
@@ -20,9 +21,13 @@ const tarjetaValida = (datos) =>
 
 const Checkout = () => {
   const { items, clearCart } = useContext(CartContext)
+  const { user } = useContext(AuthContext)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
-  const envio = useFormulario({ name: '', address: '', city: '', zip: '' }, envioValido)
+  const envio = useFormulario(
+    { name: user.name, address: user.address ?? '', city: user.city ?? '', zip: user.zip ?? '' },
+    envioValido,
+  )
   const tarjeta = useFormulario({ number: '', expiry: '', cvc: '', holder: '' }, tarjetaValida)
   const navigate = useNavigate()
 
