@@ -1,0 +1,44 @@
+/* Estilos de la tarjeta de libro (dueño: Analy). Usa las variables de src/index.css.
+   Sigue el mismo estilo que los libros de la Landing (.landing-libro) para que la app sea homogénea. */
+
+/* Toda la tarjeta es un enlace: portada, título, autor y precio en columna */
+.book-card a {
+    display: grid;
+    gap: 4px;
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+/* Portada con proporción de libro (2:3) y una pequeña subida al pasar el ratón */
+.book-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    border-radius: 6px;
+    transition: transform 0.15s;
+}
+.book-card a:hover img { transform: translateY(-4px); }
+
+/* Quitamos los márgenes por defecto de h3 y p para que el espaciado lo controle el gap */
+.book-card h3,
+.book-card p { margin: 0; }
+
+.book-card h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.25;
+}
+
+.book-card__author,
+.book-card__meta { font-size: 0.9rem; }
+
+/* Borde visible al navegar con teclado */
+.book-card a:focus-visible {
+    outline: 2px solid var(--color-primario);
+    outline-offset: 4px;
+    border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .book-card img { transition: none; }
+}
