@@ -6,6 +6,7 @@ import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.j
 import OrderSummary from './OrderSummary.jsx'
 import OrderSuccessModal from './OrderSuccessModal.jsx'
 import ShippingForm from './ShippingForm.jsx'
+import CardForm from './CardForm.jsx'
 import './Checkout.css'
 
 // TEMPORAL: hasta que el carrito real esté hecho
@@ -18,11 +19,18 @@ const itemsDePrueba = [
 const envioValido = (datos) =>
   Object.values(datos).every((valor) => valor.trim() !== '') && /^\d{5}$/.test(datos.zip)
 
+const tarjetaValida = (datos) =>
+  datos.number.replace(/\s/g, '').length === 16 &&
+  /^(0[1-9]|1[0-2])\/\d{2}$/.test(datos.expiry) &&
+  /^\d{3}$/.test(datos.cvc) &&
+  datos.holder.trim() !== ''
+
 const Checkout = () => {
   const [items, setItems] = useState(itemsDePrueba)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
   const envio = useFormulario({ name: '', address: '', city: '', zip: '' }, envioValido)
+  const tarjeta = useFormulario({ number: '', expiry: '', cvc: '', holder: '' }, tarjetaValida)
   const navigate = useNavigate()
 
   const pagar = (evento) => {
@@ -55,11 +63,13 @@ const Checkout = () => {
       <div className="checkout-grid">
         <form className="checkout-form" onSubmit={pagar}>
           <ShippingForm datos={envio.valores} onChange={envio.cambiar} />
-          {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío para poder pagar.</p>}
+          <CardForm datos={tarjeta.valores} onChange={tarjeta.cambiar} />
+          {!envio.completo && <p className="aviso">ⓘ Rellena todos los datos de envío.</p>}
+          {!tarjeta.completo && <p className="aviso">ⓘ Completa los datos de la tarjeta.</p>}
           <button
             type="submit"
             className={pagando ? 'button checkout-pagar cargando' : 'button checkout-pagar'}
-            disabled={!envio.completo || pagando || pedidoHecho}
+            disabled={!envio.completo || !tarjeta.completo || pagando || pedidoHecho}
           >
             {pagando ? '⏳ Pagando…' : 'Pagar'}
           </button>
