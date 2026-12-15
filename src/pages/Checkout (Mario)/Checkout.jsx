@@ -21,7 +21,7 @@ const tarjetaValida = (datos) =>
 
 const Checkout = () => {
   const { items, clearCart } = useContext(CartContext)
-  const { user } = useContext(AuthContext)
+  const { user, addOrder } = useContext(AuthContext)
   const [pagando, setPagando] = useState(false)
   const [pedidoHecho, setPedidoHecho] = useState(false)
   const envio = useFormulario(
@@ -35,6 +35,13 @@ const Checkout = () => {
     evento.preventDefault()
     setPagando(true)
     setTimeout(() => {
+      const total = items.reduce((suma, item) => suma + item.book.price * item.quantity, 0)
+      addOrder({
+        id: Math.max(0, ...(user.orders ?? []).map((o) => o.id)) + 1,
+        date: new Date().toLocaleDateString('sv-SE'),
+        bookIds: items.map((item) => item.book.id),
+        total: Math.round(total * 100) / 100,
+      })
       setPagando(false)
       setPedidoHecho(true)
     }, 1500)

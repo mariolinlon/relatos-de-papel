@@ -2,6 +2,7 @@
 //   user   → null si no hay sesión; si la hay, el usuario de data/users.js (sin la contraseña)
 //   login(email, password) → true si entra bien, false si no
 //   logout() → cierra la sesión
+//   addOrder(order) → añade un pedido al historial del usuario (lo usa Checkout al pagar)
 import { useEffect, useState } from 'react'
 import { users } from '../data (Todos, datos de prueba)/users.js'
 import { AuthContext } from './AuthContext.js'
@@ -43,8 +44,12 @@ const AuthProvider = ({ children }) => {
 
   const logout = () => setUser(null)
 
+  const addOrder = (order) => {
+    setUser((actual) => ({ ...actual, orders: [order, ...(actual.orders ?? [])] }))
+  }
+
   return (
-    <AuthContext.Provider value={{ user, login, logout }}>
+    <AuthContext.Provider value={{ user, login, logout, addOrder }}>
       {children}
     </AuthContext.Provider>
   )
