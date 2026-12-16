@@ -5,7 +5,6 @@ import { AuthContext } from '../../context (Todos, carrito y usuario)/AuthContex
 import { CartContext } from '../../context (Todos, carrito y usuario)/CartContext.js'
 import { useFormulario } from '../../hooks (Todos, custom hooks)/useFormulario.js'
 import OrderSummary from './OrderSummary.jsx'
-import OrderSuccessModal from './OrderSuccessModal.jsx'
 import ShippingForm from './ShippingForm.jsx'
 import CardForm from './CardForm.jsx'
 import './Checkout.css'
@@ -23,7 +22,6 @@ const Checkout = () => {
   const { items, clearCart } = useContext(CartContext)
   const { user, addOrder } = useContext(AuthContext)
   const [pagando, setPagando] = useState(false)
-  const [pedidoHecho, setPedidoHecho] = useState(false)
   const envio = useFormulario(
     { name: user.name, address: user.address ?? '', city: user.city ?? '', zip: user.zip ?? '' },
     envioValido,
@@ -42,14 +40,10 @@ const Checkout = () => {
         bookIds: items.map((item) => item.book.id),
         total: Math.round(total * 100) / 100,
       })
-      setPagando(false)
-      setPedidoHecho(true)
+      window.alert('¡Pedido realizado! Gracias por tu compra.')
+      clearCart()
+      navigate('/libros')
     }, 1500)
-  }
-
-  const terminar = () => {
-    clearCart()
-    navigate('/libros')
   }
 
   if (items.length === 0) {
@@ -74,7 +68,7 @@ const Checkout = () => {
           <button
             type="submit"
             className={pagando ? 'button checkout-pagar cargando' : 'button checkout-pagar'}
-            disabled={!envio.completo || !tarjeta.completo || pagando || pedidoHecho}
+            disabled={!envio.completo || !tarjeta.completo || pagando}
           >
             {pagando ? '⏳ Pagando…' : 'Pagar'}
           </button>
@@ -84,7 +78,6 @@ const Checkout = () => {
           <OrderSummary items={items} />
         </aside>
       </div>
-      {pedidoHecho && <OrderSuccessModal onClose={terminar} />}
     </section>
   )
 }
