@@ -8,6 +8,7 @@ import { users } from '../data (Todos, datos de prueba)/users.js'
 import { AuthContext } from './AuthContext.js'
 
 const CLAVE_SESION = 'user'
+const CLAVE_PEDIDOS = 'pedidos'
 
 // La sesión se guarda en sessionStorage: aguanta una recarga y se borra al cerrar la pestaña.
 const leerSesion = () => {
@@ -15,6 +16,15 @@ const leerSesion = () => {
     return JSON.parse(sessionStorage.getItem(CLAVE_SESION))
   } catch {
     return null
+  }
+}
+
+// Los pedidos nuevos se guardan en localStorage por usuario, para que sigan ahí al volver a entrar.
+const leerPedidos = (email) => {
+  try {
+    return JSON.parse(localStorage.getItem(`${CLAVE_PEDIDOS}:${email}`)) ?? []
+  } catch {
+    return []
   }
 }
 
@@ -36,7 +46,7 @@ const AuthProvider = ({ children }) => {
     )
     if (!encontrado) return false
 
-    const usuario = { ...encontrado }
+    const usuario = { ...encontrado, orders: [...leerPedidos(encontrado.email), ...(encontrado.orders ?? [])] }
     delete usuario.password // la contraseña no sale de aquí
     setUser(usuario)
     return true
@@ -45,6 +55,7 @@ const AuthProvider = ({ children }) => {
   const logout = () => setUser(null)
 
   const addOrder = (order) => {
+    localStorage.setItem(`${CLAVE_PEDIDOS}:${user.email}`, JSON.stringify([order, ...leerPedidos(user.email)]))
     setUser((actual) => ({ ...actual, orders: [order, ...(actual.orders ?? [])] }))
   }
 
